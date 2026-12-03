@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session purge",
+    "description": "Permanently delete an archived Session, including its session log files on disk. The action appears as Delete session permanently in the Session row's ... menu, in the group below Archive session, and only for an archived Session; archive the Session first. The confirmation dialog names the log directory, the files and their total size, and can delete the Session's subagent sessions too. Deletion removes the log files immediately and cannot be undone: there is no recycle bin and no restore. Turning the plugin off removes the action and the dialog and leaves archived Sessions as before."
+  }
+}

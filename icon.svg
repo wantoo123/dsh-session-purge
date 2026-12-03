@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Session purge">
+  <g fill="none" stroke="#5b6b7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11.4 11.6h13.2" />
+    <path d="M15.6 8.4h4.8" />
+    <path d="M13.4 11.6v12.1a2.5 2.5 0 0 0 2.5 2.5h4.2a2.5 2.5 0 0 0 2.5-2.5V11.6" />
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-width="1.7">
+    <path d="M17 15.4v7.4" stroke="#8b9aa7" />
+    <path d="M19 15.4v7.4" stroke="#c0564b" />
+  </g>
+</svg>

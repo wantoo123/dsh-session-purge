@@ -1,0 +1,4 @@
+# Session purge bundle: one Host row serving its Client half over a private RPC channel.
+- insert:
+    - id: session-purge
+      name: 'dsh-session-purge'
