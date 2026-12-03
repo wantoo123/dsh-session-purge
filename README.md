@@ -54,14 +54,27 @@ DeepSeek Harness 只提供「归档」，不提供「删除」：`@deepseek-ai/d
 
 ## 安装
 
-插件是一个标准的 DSH bundle 包，仓库根目录就是包根目录。装进 profile 的方式：
+仓库根目录就是插件包根目录，可以直接当 bundle 装进 profile。三种方式：
 
-```powershell
-# 方式一：插件面板 → 添加插件 → 选择本地目录（把仓库 clone 下来后指向仓库根）
-# 方式二：让 plugin_manager 以 git 地址安装（target 传仓库地址）
-```
+1. **从 GitHub 装成 git 依赖**（推荐，profile 里记的是仓库地址，本地目录删了也不影响）：
 
-安装后它会写进 profile（`dsh.profile.bundles` 加一条依赖），重启后仍在。
+   ```
+   plugin_manager { action: "install_bundle", target: "github:wantoo123/dsh-session-purge" }
+   ```
+
+   装完 profile 的 `package.json` 里是
+   `"dsh-session-purge": "github:wantoo123/dsh-session-purge"`，
+   `dsh.profile.bundles` 里多一条 `dsh-session-purge`，重启后仍在。
+
+2. **插件面板 → 添加插件**，选择本地 clone 下来的仓库根目录。
+
+3. **本地链接安装**（开发时用）：`install_bundle` 的 target 传本地目录，profile 里记成 `link:`。
+
+> Windows 上从 `link:` 切换成 git 依赖时，如果旧链接还被运行中的进程占用，pnpm 会报
+> `EPERM ... rename 'dsh-session-purge_tmp_...' -> 'dsh-session-purge'`。
+> 先删掉残留的 `node_modules/dsh-session-purge` 链接（`cmd /c rmdir` 只删链接，不会动原目录）再装。
+
+> 锁文件会把 git 依赖钉在某个具体提交上；想升到仓库里的新提交，重新装一次即可。
 
 ## 配置
 
